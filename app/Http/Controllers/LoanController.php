@@ -8,7 +8,6 @@ use Illuminate\View\View;
 
 class LoanController extends Controller
 {
-    private const PER_PAGE = 15;
 
     private const TYPES = ['daily', 'weekly', 'monthly'];
 
@@ -22,7 +21,7 @@ class LoanController extends Controller
             ->when($type, fn ($query) => $query->where('type', $type))
             ->orderByDesc('start_date')
             ->orderByDesc('id')
-            ->paginate(self::PER_PAGE)
+            ->paginate(25)
             ->withQueryString();
 
         return view('loans.index', ['loans' => $loans, 'types' => self::TYPES, 'type' => $type]);
@@ -35,7 +34,7 @@ class LoanController extends Controller
         $paymentSchedules = $loan->paymentSchedules()
             ->orderBy('date')
             ->orderBy('id')
-            ->paginate(self::PER_PAGE);
+            ->paginate(25);
 
         return view('loans.show', ['loan' => $loan, 'paymentSchedules' => $paymentSchedules]);
     }
