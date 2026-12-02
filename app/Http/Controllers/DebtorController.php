@@ -7,19 +7,26 @@ use Illuminate\View\View;
 
 class DebtorController extends Controller
 {
+    private const PER_PAGE = 15;
+
     public function index(): View
     {
         $debtors = Debtor::query()
             ->orderBy('lname')
             ->orderBy('fname')
             ->orderBy('id')
-            ->paginate(25);
+            ->paginate(self::PER_PAGE);
 
         return view('debtors.index', ['debtors' => $debtors]);
     }
 
     public function show(Debtor $debtor): View
     {
-        return view('debtors.show');
+        $loans = $debtor->loans()
+            ->orderByDesc('start_date')
+            ->orderByDesc('id')
+            ->paginate(self::PER_PAGE);
+
+        return view('debtors.show', ['debtor' => $debtor, 'loans' => $loans]);
     }
 }
