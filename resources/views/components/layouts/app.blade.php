@@ -21,6 +21,10 @@
                         @if (request()->routeIs('loans.*')) aria-current="page" @endif>
                         Loans
                     </a>
+                    <a href="{{ route('daily-collection.index') }}"
+                        @if (request()->routeIs('daily-collection.*')) aria-current="page" @endif>
+                        Daily Collection
+                    </a>
                 </nav>
             </div>
         </header>
